@@ -1,0 +1,39 @@
+Archivo: seguimiento.csv
+Tamaño: 194 bytes
+Filas: 7
+Columnas: 5
+
+Variable: id
+Unidad: Identificador
+Dimensión: 7
+Mínimo: 1
+Máximo: 7
+Datos faltantes: 0.00%
+
+Variable: materia_id
+Unidad: Identificador
+Dimensión: 7
+Mínimo: 1
+Máximo: 10
+Datos faltantes: 0.00%
+
+Variable: progreso
+Unidad: Porcentaje según la interfaz
+Dimensión: 7
+Mínimo: 55
+Máximo: 91
+Datos faltantes: 0.00%
+
+Variable: sesiones_totales
+Unidad: Sesiones
+Dimensión: 7
+Mínimo: 2
+Máximo: 9
+Datos faltantes: 0.00%
+
+Variable: ultima_sesion
+Unidad: Fecha
+Dimensión: 7
+Mínimo: 2026-09-22
+Máximo: 2026-10-10
+Datos faltantes: 0.00%
