@@ -1,0 +1,6 @@
+pandas
+numpy
+matplotlib
+squarify==0.4.5
+plotly
+kaleido

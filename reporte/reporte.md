@@ -423,3 +423,165 @@ visual corresponde a la dirección de la fuente de iluminación.
 - salidas/B_transformacion.png
 - salidas/B_luz1.png
 - salidas/B_luz2.png
+
+---
+
+## Parte C. Relleno y síntesis con datos propios
+
+### C1. Clasificación por intervalos iguales y cuantiles
+
+Datos de trabajo: siete registros de prueba, agrupados en seis materias.
+Variable: promedio de progreso académico (%). Paleta: Cividis, cuatro clases.
+
+| Materia ID | Progreso promedio (%) |
+|---|---:|
+| 1 | 78.5 |
+| 2 | 62 |
+| 6 | 55 |
+| 7 | 91 |
+| 9 | 78 |
+| 10 | 88 |
+
+| Método | Límites de clase (%) |
+|---|---|
+| Intervalos iguales | 55, 64, 73, 82, 91 |
+| Cuantiles | 55, 66, 78.25, 85.625, 91 |
+
+**Figura C1. Comparación de clasificaciones.**
+
+![Comparación](../salidas/C_comparacion.png)
+
+**Figura C2. Relleno y cortes de clasificación.**
+
+![Cortes](../salidas/C_cortes.png)
+
+### Comparación de los métodos
+
+| Clase | Intervalos iguales: frecuencia | Cuantiles: frecuencia |
+|---|---:|---:|
+| 1 | 2 | 2 |
+| 2 | 0 | 1 |
+| 3 | 2 | 1 |
+| 4 | 2 | 2 |
+| Total | 6 | 6 |
+
+### Regiones sin datos
+
+Las seis materias observadas tienen datos de progreso. No se dispone del catálogo completo de materias para determinar el número de regiones ausentes fuera de esta muestra.
+
+### C2. Frases falsas y comprobación numérica
+
+Datos para contrastar las interpretaciones de los mapas: las materias 1 y 9 tienen promedios de 78.5 % y 78 %, respectivamente. La materia 9 cambia de la tercera clase en intervalos iguales a la segunda clase en cuantiles. Los colores representan intervalos, no valores exactos.
+
+### C3. Síntesis medida mediante Treemap
+
+Script de medición: `src/medir_flujo.py`.
+La jerarquía corresponde a carpeta y extensión. El área representa bytes y el color de las hojas representa la cantidad de archivos. Se excluyeron `.git` y las dos salidas de síntesis para evitar que la medición incluya sus propios resultados. Esta exclusión adicional debe justificarse y contrastarse con el alcance solicitado.
+
+**Figura C3. Treemap complementario de tutorías.**
+
+![Treemap de tutorías](../salidas/C_treemap.png)
+
+**Figura C4. Distribución del tamaño del repositorio.**
+
+![Síntesis del repositorio](../salidas/C_sintesis.png)
+
+[Versión interactiva](../salidas/C_sintesis.html)
+
+### Comprobación de bytes y archivos
+
+Resultados de la ejecución anterior a la ampliación del reporte:
+
+| Carpeta | Extensión | Bytes | Archivos |
+|---|---|---:|---:|
+| Raíz | .md | 619 | 2 |
+| Raíz | .py | 0 | 1 |
+| Raíz | .txt | 55 | 1 |
+| datos | .csv | 194 | 1 |
+| evidencia | .txt | 642 | 1 |
+| reporte | .md | 11838 | 1 |
+| salidas | .pdf | 20200 | 1 |
+| salidas | .png | 2328043 | 11 |
+| src | .py | 12619 | 8 |
+| Total | | 2374210 | 27 |
+
+Salida registrada en la terminal:
+
+```text
+Bytes del repositorio: 2374210
+Bytes agrupados: 2374210
+Diferencia de bytes: 0
+Archivos del repositorio: 27
+Archivos agrupados: 27
+Comprobación: CORRECTA
+```
+
+La comprobación anterior es interna al script. Está pendiente contrastarla con una medición independiente del sistema operativo bajo las mismas exclusiones. El tamaño cambiará al modificar este reporte.
+
+### Interpretación de los resultados
+
+Dato de referencia: los PNG representan aproximadamente el 98.06 % de los bytes contabilizados en esa ejecución.
+
+Los archivos PNG concentran 2,328,043 de los 2,374,210 bytes medidos.
+
+### Evidencias de implementación
+
+Registro de capturas originales conservadas durante el desarrollo. Los nombres siguientes identifican los archivos originales, no rutas ya incorporadas al repositorio.
+
+| Evidencia | Captura original |
+|---|---|
+| C.01 | `image(20261209-020246).webp` |
+| C.02 | `image(20261209-020313).webp` |
+| C.03 | `image(20261209-020410).webp` |
+| C.04 | `image(20261209-020420).webp` |
+| C.05 | `image(20261209-020716).webp` |
+| C.06 | `image(20261209-020807).webp` |
+| C.07 | `image(20261209-020850).webp` |
+| C.08 | `image(20261209-020938).webp` |
+| C.09 | `image(20261209-020958).webp` |
+| C.10 | `image(20261209-021217).webp` |
+| C.11 | `image(20261209-021305).webp` |
+| C.12 | `image(20261209-021414).webp` |
+| C.13 | `image(20261209-021429).webp` |
+| C.14 | `image(20261209-021601).webp` |
+| C.15 | `image(20261209-021637).webp` |
+| C.16 | `image(20261209-022858).webp` |
+| C.17 | `image(20261209-022916).webp` |
+| C.18 | `image(20261209-022948).webp` |
+| C.19 | `image(20261209-023002).webp` |
+| C.20 | `image(20261209-023502).webp` |
+| C.21 | `image(20261209-023537).webp` |
+| C.22 | `image(20261209-023558).webp` |
+| C.23 | `image(20261209-023624).webp` |
+| C.24 | `image(20261209-023643).webp` |
+| C.25 | `image(20261209-023656).webp` |
+| C.26 | `image(20261209-023745).webp` |
+| C.27 | `image(20261209-023839).webp` |
+| C.28 | `image(20261209-023856).webp` |
+| C.29 | `image(20261209-024033).webp` |
+| C.30 | `image(20261209-024139).webp` |
+| C.31 | `image(20261209-024213).webp` |
+| C.32 | `image(20261209-024231).webp` |
+| C.33 | `image(20261209-025300).webp` |
+
+**Evidencia C.34. Configuración de dependencias.**
+
+Captura original: `image(20261209-025435).webp`.
+
+La captura muestra el archivo `requirements.txt` con las dependencias `pandas`, `numpy`, `matplotlib`, `squarify==0.4.5`, `plotly` y `kaleido`. Se verifica el contenido del archivo, no la instalación de todas las bibliotecas.
+
+La captura se conserva con su nombre original.
+
+
+### Archivos generados
+
+- src/parte_c.py
+- src/treemap.py
+- src/medir_flujo.py
+- salidas/C_comparacion.png
+- salidas/C_cortes.png
+- salidas/C_treemap.png
+- salidas/C_sintesis.html
+- salidas/C_sintesis.png
+
+La captura C.33 muestra los archivos nuevos todavía sin seguimiento de Git.
