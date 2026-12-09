@@ -711,3 +711,293 @@ Capturas incorporadas a la carpeta `evidencia/`.
 - salidas/C_sintesis.png
 
 La captura C.33 muestra los archivos nuevos todavía sin seguimiento de Git.
+
+---
+
+## Parte D. Animación y exportación
+
+### D1. Dos estados e interpolación
+
+Se utilizaron los siete registros de prueba de tutorías. La animación compara el estado inicial con el estado procesado, no dos fechas de observación. Los cuadros intermedios representan una interpolación y no nuevas mediciones académicas.
+
+Parámetros de la tarjeta 2: N = 12, 12 fps, giro de 360°, easing suave y duración máxima de 15 segundos.
+
+Se generaron 13 cuadros para la transición, incluyendo los extremos. La escala fija conserva el intervalo de progreso de 55 % a 91 %.
+
+[Animación con escala fija](../salidas/D_tween.gif)
+
+### D2. Comparación de escala fija y libre
+
+| Parámetro | Escala fija | Escala libre |
+|---|---:|---:|
+| Dimensiones | 1200 × 720 | 1200 × 720 |
+| Cuadros | 13 | 13 |
+| Bytes | 167291 | 167291 |
+| Duración real (s) | 1.04 | 1.04 |
+| FPS reales | 12.5 | 12.5 |
+
+La comparación mediante Pillow y NumPy registró cero píxeles diferentes en los cuadros 0, 6 y 12. Los extremos de progreso permanecen en 55 % y 91 % en los estados comparados. Por ello, en esta prueba no se observó una conclusión falsa provocada por la escala libre. No se puede afirmar que exista una diferencia visual que las mediciones no muestran.
+
+**Figura D1. Comparación de los estados inicial, intermedio y final.**
+
+![Comparación de escalas](../evidencia/D_fija_vs_libre.png)
+
+[Animación con escala libre](../salidas/D_tween_libre.gif)
+
+### D3. Montaje y producto final
+
+Se integraron la tarjeta inicial, la transición, el fundido, la rotación de la superficie tridimensional y la tarjeta de cierre mediante `src/montaje_final.py`. El easing corresponde al movimiento de cámara. La superficie representa siete registros de prueba mediante interpolación triangular.
+
+| Segmento | Cuadros |
+|---|---:|
+| Tarjeta inicial | 24 |
+| Transición | 13 |
+| Fundido | 12 |
+| Rotación | 96 |
+| Tarjeta de cierre | 24 |
+| Total | 169 |
+
+Duración nominal = 169 / 12 = 14.0833 s.
+
+El máximo permitido es 15 s, equivalente a 180 cuadros a 12 fps. El montaje utiliza 169 cuadros, por lo que queda un margen de 11 cuadros.
+
+Se comprobó la reproducción de los archivos GIF y MP4 mediante las capturas de los reproductores. La conclusión del montaje se limita a la asociación entre sesiones y progreso en los siete registros de prueba, sin establecer causalidad.
+
+[Montaje GIF](../salidas/D_final.gif) · [Montaje MP4](../salidas/D_final.mp4)
+
+### D4. Medición y comparación de formatos
+
+Se utilizó `src/medir_export.py` para leer los archivos finales. La duración del GIF se obtuvo sumando las duraciones de sus cuadros con Pillow y la del MP4 mediante `imageio_ffmpeg.count_frames_and_secs`. Se corrigió la comparación de colores para utilizar el mismo índice de cuadro (84) en ambos archivos.
+
+| Archivo | Bytes | Cuadros | Duración esperada (s) | Duración real (s) | Colores en cuadro 84 | Exportación (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| D_final.gif | 8930519 | 169 | 14.0833 | 13.52 | 252 | 6.351199 |
+| D_final.mp4 | 1308225 | 169 | 14.0833 | 14.08 | 6698 | 1.4991887 |
+
+Ambos archivos tienen dimensiones de 1200 × 720. Los tiempos de exportación corresponden a los valores registrados durante la ejecución del montaje, no a una nueva medición.
+
+El GIF presenta una diferencia de −0.5633 s respecto a la duración nominal. Su duración de 13.52 s equivale a 80 ms por cuadro, consistente con la resolución temporal del formato GIF en centésimas de segundo. El MP4 presenta una diferencia de aproximadamente −0.0033 s, consistente con el redondeo de la duración informada.
+
+El MP4 reduce el peso en 85.35 % respecto al GIF. El número de colores distintos corresponde al cuadro analizado y no constituye por sí solo una medida de fidelidad visual.
+
+Como decisión de formato se propone utilizar el MP4 como material suplementario por su menor peso y duración más cercana a la nominal, y el GIF en el README por su reproducción directa como imagen animada. La incorporación efectiva al README queda por verificar.
+
+### Archivos generados
+
+- src/parte_d.py
+- src/montaje_final.py
+- src/medir_export.py
+- salidas/D_tween.gif
+- salidas/D_tween_libre.gif
+- salidas/D_final.gif
+- salidas/D_final.mp4
+- evidencia/D_fija_vs_libre.png
+
+También se modificó `requirements.txt`.
+
+### Control de versiones
+
+Se ejecutaron `git add .`, `git commit -m "parte-D"` y `git push origin main`. El commit `1abcf46` registra nueve archivos modificados y 532 inserciones. La terminal confirmó que la rama `main` quedó sincronizada con `origin/main` y sin cambios pendientes en ese momento. El reporte ampliado y las capturas adicionales no formaban parte de ese commit.
+
+### Evidencias de implementación
+
+**D 59 codigo corregido.**
+
+![D 59 codigo corregido](../evidencia/D_59_codigo_corregido.webp)
+
+**D 60 tarjeta definitiva.**
+
+![D 60 tarjeta definitiva](../evidencia/D_60_tarjeta_definitiva.webp)
+
+**D 61 estructura repositorio.**
+
+![D 61 estructura repositorio](../evidencia/D_61_estructura_repositorio.webp)
+
+**D 62 codigo incorporacion.**
+
+![D 62 codigo incorporacion](../evidencia/D_62_codigo_incorporacion.webp)
+
+**D 63 visualizacion montaje.**
+
+![D 63 visualizacion montaje](../evidencia/D_63_visualizacion_montaje.webp)
+
+**D 64 terminal 37 cuadros.**
+
+![D 64 terminal 37 cuadros](../evidencia/D_64_terminal_37_cuadros.webp)
+
+**D 65 codigo corregido.**
+
+![D 65 codigo corregido](../evidencia/D_65_codigo_corregido.webp)
+
+**D 66 codigo fundido.**
+
+![D 66 codigo fundido](../evidencia/D_66_codigo_fundido.webp)
+
+**D 67 ejecucion fundido.**
+
+![D 67 ejecucion fundido](../evidencia/D_67_ejecucion_fundido.webp)
+
+**D 68 lectura datos rotacion.**
+
+![D 68 lectura datos rotacion](../evidencia/D_68_lectura_datos_rotacion.webp)
+
+**D 69 codigo easing.**
+
+![D 69 codigo easing](../evidencia/D_69_codigo_easing.webp)
+
+**D 70 terminal rotacion.**
+
+![D 70 terminal rotacion](../evidencia/D_70_terminal_rotacion.webp)
+
+**D 71 codigo rotacion.**
+
+![D 71 codigo rotacion](../evidencia/D_71_codigo_rotacion.webp)
+
+**D 72 terminal 145 cuadros.**
+
+![D 72 terminal 145 cuadros](../evidencia/D_72_terminal_145_cuadros.webp)
+
+**D 73 codigo cierre pendiente.**
+
+![D 73 codigo cierre pendiente](../evidencia/D_73_codigo_cierre_pendiente.webp)
+
+**D 74 codigo cierre.**
+
+![D 74 codigo cierre](../evidencia/D_74_codigo_cierre.webp)
+
+**D 75 terminal montaje.**
+
+![D 75 terminal montaje](../evidencia/D_75_terminal_montaje.webp)
+
+**D 76 estructura.**
+
+![D 76 estructura](../evidencia/D_76_estructura.webp)
+
+**D 77 codigo inicio.**
+
+![D 77 codigo inicio](../evidencia/D_77_codigo_inicio.webp)
+
+**D 78 codigo titulo.**
+
+![D 78 codigo titulo](../evidencia/D_78_codigo_titulo.webp)
+
+**D 79 codigo cierre previo.**
+
+![D 79 codigo cierre previo](../evidencia/D_79_codigo_cierre_previo.webp)
+
+**D 79 configuracion montaje.**
+
+![D 79 configuracion montaje](../evidencia/D_79_configuracion_montaje.webp)
+
+**D 80 codigo tarjeta inicial.**
+
+![D 80 codigo tarjeta inicial](../evidencia/D_80_codigo_tarjeta_inicial.webp)
+
+**D 81 fundido datos easing.**
+
+![D 81 fundido datos easing](../evidencia/D_81_fundido_datos_easing.webp)
+
+**D 82 rotacion codigo cierre.**
+
+![D 82 rotacion codigo cierre](../evidencia/D_82_rotacion_codigo_cierre.webp)
+
+**D 83 codigo tarjeta cierre.**
+
+![D 83 codigo tarjeta cierre](../evidencia/D_83_codigo_tarjeta_cierre.webp)
+
+**D 84 terminal montaje actualizado.**
+
+![D 84 terminal montaje actualizado](../evidencia/D_84_terminal_montaje_actualizado.webp)
+
+**D 85 codigo exportacion gif mp4.**
+
+![D 85 codigo exportacion gif mp4](../evidencia/D_85_codigo_exportacion_gif_mp4.webp)
+
+**D 86 terminal exportacion final.**
+
+![D 86 terminal exportacion final](../evidencia/D_86_terminal_exportacion_final.webp)
+
+**D 87 archivos finales generados.**
+
+![D 87 archivos finales generados](../evidencia/D_87_archivos_finales_generados.webp)
+
+**D 88 reproduccion mp4 vscode.**
+
+![D 88 reproduccion mp4 vscode](../evidencia/D_88_reproduccion_mp4_vscode.webp)
+
+**D 89 comparacion visual mp4 gif.**
+
+![D 89 comparacion visual mp4 gif](../evidencia/D_89_comparacion_visual_mp4_gif.webp)
+
+**D 90 codigo original medicion.**
+
+![D 90 codigo original medicion](../evidencia/D_90_codigo_original_medicion.webp)
+
+**D 91 codigo medicion final.**
+
+![D 91 codigo medicion final](../evidencia/D_91_codigo_medicion_final.webp)
+
+**D 92 codigo comparacion formatos.**
+
+![D 92 codigo comparacion formatos](../evidencia/D_92_codigo_comparacion_formatos.webp)
+
+**D 93 terminal mediciones finales.**
+
+![D 93 terminal mediciones finales](../evidencia/D_93_terminal_mediciones_finales.webp)
+
+**D 94 comparacion escala fija libre.**
+
+![D 94 comparacion escala fija libre](../evidencia/D_94_comparacion_escala_fija_libre.webp)
+
+**D 95 estructura proyecto actual.**
+
+![D 95 estructura proyecto actual](../evidencia/D_95_estructura_proyecto_actual.webp)
+
+**D 96 codigo mismo fotograma.**
+
+![D 96 codigo mismo fotograma](../evidencia/D_96_codigo_mismo_fotograma.webp)
+
+**D 97 terminal mediciones definitivas.**
+
+![D 97 terminal mediciones definitivas](../evidencia/D_97_terminal_mediciones_definitivas.webp)
+
+**D 98 comparacion escalas verificada.**
+
+![D 98 comparacion escalas verificada](../evidencia/D_98_comparacion_escalas_verificada.webp)
+
+**D 99 estructura precommit.**
+
+![D 99 estructura precommit](../evidencia/D_99_estructura_precommit.webp)
+
+**D 100 git status historial.**
+
+![D 100 git status historial](../evidencia/D_100_git_status_historial.webp)
+
+**D 101 git log.**
+
+![D 101 git log](../evidencia/D_101_git_log.webp)
+
+**D 102 git branch.**
+
+![D 102 git branch](../evidencia/D_102_git_branch.webp)
+
+**D 103 git status previo.**
+
+![D 103 git status previo](../evidencia/D_103_git_status_previo.webp)
+
+**D 104 git add.**
+
+![D 104 git add](../evidencia/D_104_git_add.webp)
+
+**D 105 git commit.**
+
+![D 105 git commit](../evidencia/D_105_git_commit.webp)
+
+**D 106 git push.**
+
+![D 106 git push](../evidencia/D_106_git_push.webp)
+
+**D 107 git status final.**
+
+![D 107 git status final](../evidencia/D_107_git_status_final.webp)
+
