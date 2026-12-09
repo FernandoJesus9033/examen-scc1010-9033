@@ -525,52 +525,179 @@ Los archivos PNG concentran 2,328,043 de los 2,374,210 bytes medidos.
 
 ### Evidencias de implementación
 
-Registro de capturas originales conservadas durante el desarrollo. Los nombres siguientes identifican los archivos originales, no rutas ya incorporadas al repositorio.
+Capturas incorporadas a la carpeta `evidencia/`.
 
-| Evidencia | Captura original |
-|---|---|
-| C.01 | `image(20261209-020246).webp` |
-| C.02 | `image(20261209-020313).webp` |
-| C.03 | `image(20261209-020410).webp` |
-| C.04 | `image(20261209-020420).webp` |
-| C.05 | `image(20261209-020716).webp` |
-| C.06 | `image(20261209-020807).webp` |
-| C.07 | `image(20261209-020850).webp` |
-| C.08 | `image(20261209-020938).webp` |
-| C.09 | `image(20261209-020958).webp` |
-| C.10 | `image(20261209-021217).webp` |
-| C.11 | `image(20261209-021305).webp` |
-| C.12 | `image(20261209-021414).webp` |
-| C.13 | `image(20261209-021429).webp` |
-| C.14 | `image(20261209-021601).webp` |
-| C.15 | `image(20261209-021637).webp` |
-| C.16 | `image(20261209-022858).webp` |
-| C.17 | `image(20261209-022916).webp` |
-| C.18 | `image(20261209-022948).webp` |
-| C.19 | `image(20261209-023002).webp` |
-| C.20 | `image(20261209-023502).webp` |
-| C.21 | `image(20261209-023537).webp` |
-| C.22 | `image(20261209-023558).webp` |
-| C.23 | `image(20261209-023624).webp` |
-| C.24 | `image(20261209-023643).webp` |
-| C.25 | `image(20261209-023656).webp` |
-| C.26 | `image(20261209-023745).webp` |
-| C.27 | `image(20261209-023839).webp` |
-| C.28 | `image(20261209-023856).webp` |
-| C.29 | `image(20261209-024033).webp` |
-| C.30 | `image(20261209-024139).webp` |
-| C.31 | `image(20261209-024213).webp` |
-| C.32 | `image(20261209-024231).webp` |
-| C.33 | `image(20261209-025300).webp` |
+**C 01 codigo treemap academico.**
 
-**Evidencia C.34. Configuración de dependencias.**
+![C 01 codigo treemap academico](../evidencia/C_01_codigo_treemap_academico.webp)
 
-Captura original: `image(20261209-025435).webp`.
+**C 02 codigo treemap continuacion.**
 
-La captura muestra el archivo `requirements.txt` con las dependencias `pandas`, `numpy`, `matplotlib`, `squarify==0.4.5`, `plotly` y `kaleido`. Se verifica el contenido del archivo, no la instalación de todas las bibliotecas.
+![C 02 codigo treemap continuacion](../evidencia/C_02_codigo_treemap_continuacion.webp)
 
-La captura se conserva con su nombre original.
+**C 03 ejecucion treemap academico.**
 
+![C 03 ejecucion treemap academico](../evidencia/C_03_ejecucion_treemap_academico.webp)
+
+**C 04 archivos treemap.**
+
+![C 04 archivos treemap](../evidencia/C_04_archivos_treemap.webp)
+
+**C 05 preparacion medicion.**
+
+![C 05 preparacion medicion](../evidencia/C_05_preparacion_medicion.webp)
+
+**C 06 codigo inicial.**
+
+![C 06 codigo inicial](../evidencia/C_06_codigo_inicial.webp)
+
+**C 07 primera ejecucion.**
+
+![C 07 primera ejecucion](../evidencia/C_07_primera_ejecucion.webp)
+
+**C 08 codigo conteo.**
+
+![C 08 codigo conteo](../evidencia/C_08_codigo_conteo.webp)
+
+**C 09 resultado conteo.**
+
+![C 09 resultado conteo](../evidencia/C_09_resultado_conteo.webp)
+
+**C 10 codigo agrupacion.**
+
+![C 10 codigo agrupacion](../evidencia/C_10_codigo_agrupacion.webp)
+
+**C 11 resultado agrupacion.**
+
+![C 11 resultado agrupacion](../evidencia/C_11_resultado_agrupacion.webp)
+
+**C 12 codigo validacion.**
+
+![C 12 codigo validacion](../evidencia/C_12_codigo_validacion.webp)
+
+**C 13 resultado validacion.**
+
+![C 13 resultado validacion](../evidencia/C_13_resultado_validacion.webp)
+
+**C 14 instalacion dependencias.**
+
+![C 14 instalacion dependencias](../evidencia/C_14_instalacion_dependencias.webp)
+
+**C 15 dependencias.**
+
+![C 15 dependencias](../evidencia/C_15_dependencias.webp)
+
+**C 16 importaciones.**
+
+![C 16 importaciones](../evidencia/C_16_importaciones.webp)
+
+**C 17 tabla datos.**
+
+![C 17 tabla datos](../evidencia/C_17_tabla_datos.webp)
+
+**C 18 ejecucion tabla.**
+
+![C 18 ejecucion tabla](../evidencia/C_18_ejecucion_tabla.webp)
+
+**C 19 resultado tabla.**
+
+![C 19 resultado tabla](../evidencia/C_19_resultado_tabla.webp)
+
+**C 20 codigo treemap repositorio.**
+
+![C 20 codigo treemap repositorio](../evidencia/C_20_codigo_treemap_repositorio.webp)
+
+**C 21 vista interactiva.**
+
+![C 21 vista interactiva](../evidencia/C_21_vista_interactiva.webp)
+
+**C 22 vista general.**
+
+![C 22 vista general](../evidencia/C_22_vista_general.webp)
+
+**C 23 navegacion.**
+
+![C 23 navegacion](../evidencia/C_23_navegacion.webp)
+
+**C 24 categoria.**
+
+![C 24 categoria](../evidencia/C_24_categoria.webp)
+
+**C 25 archivos html.**
+
+![C 25 archivos html](../evidencia/C_25_archivos_html.webp)
+
+**C 26 codigo exportacion.**
+
+![C 26 codigo exportacion](../evidencia/C_26_codigo_exportacion.webp)
+
+**C 27 ejecucion exportacion.**
+
+![C 27 ejecucion exportacion](../evidencia/C_27_ejecucion_exportacion.webp)
+
+**C 28 vista previa.**
+
+![C 28 vista previa](../evidencia/C_28_vista_previa.webp)
+
+**C 29 correccion exclusiones.**
+
+![C 29 correccion exclusiones](../evidencia/C_29_correccion_exclusiones.webp)
+
+**C 30 ejecucion corregida.**
+
+![C 30 ejecucion corregida](../evidencia/C_30_ejecucion_corregida.webp)
+
+**C 31 treemap corregido.**
+
+![C 31 treemap corregido](../evidencia/C_31_treemap_corregido.webp)
+
+**C 32 archivos exportados.**
+
+![C 32 archivos exportados](../evidencia/C_32_archivos_exportados.webp)
+
+**C 33 estructura repositorio.**
+
+![C 33 estructura repositorio](../evidencia/C_33_estructura_repositorio.webp)
+
+**C 34 requirements.**
+
+![C 34 requirements](../evidencia/C_34_requirements.webp)
+
+**C 35 reporte actualizado.**
+
+![C 35 reporte actualizado](../evidencia/C_35_reporte_actualizado.webp)
+
+**C 36 powershell ubicacion.**
+
+![C 36 powershell ubicacion](../evidencia/C_36_powershell_ubicacion.webp)
+
+**C 37 medicion powershell.**
+
+![C 37 medicion powershell](../evidencia/C_37_medicion_powershell.webp)
+
+**C 38 coincidencia python.**
+
+![C 38 coincidencia python](../evidencia/C_38_coincidencia_python.webp)
+
+**C 39 treemap final.**
+
+![C 39 treemap final](../evidencia/C_39_treemap_final.webp)
+
+**C 40 comparacion inicial.**
+
+![C 40 comparacion inicial](../evidencia/C_40_comparacion_inicial.webp)
+
+**C 41 comparacion histogramas.**
+
+![C 41 comparacion histogramas](../evidencia/C_41_comparacion_histogramas.webp)
+
+**C resultado comparacion.**
+
+![C resultado comparacion](../evidencia/C_resultado_comparacion.webp)
+
+**C resultado treemap.**
+
+![C resultado treemap](../evidencia/C_resultado_treemap.webp)
 
 ### Archivos generados
 
