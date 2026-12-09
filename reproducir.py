@@ -35,4 +35,15 @@ for programa in programas:
         check=True
     )
 
+from shutil import copyfile
+
+copyfile(raiz / "salidas/grafica_inicial.png",
+         raiz / "salidas/A_por_defecto.png")
+
+copyfile(raiz / "salidas/B_luz1.png",
+         raiz / "salidas/B_luz_tarjeta.png")
+
+copyfile(raiz / "salidas/B_luz2.png",
+         raiz / "salidas/B_luz_opuesta.png")
+
 print("\nReproduccion finalizada correctamente.")

@@ -1001,3 +1001,156 @@ Se ejecutaron `git add .`, `git commit -m "parte-D"` y `git push origin main`. E
 
 ![D 107 git status final](../evidencia/D_107_git_status_final.webp)
 
+---
+
+## Parte E. Reporte reflexivo
+
+### E1. Mi pregunta y su respuesta
+
+Mi pregunta inicial fue: ¿Existe una relación entre la cantidad de sesiones de tutoría y el progreso académico registrado?
+
+La figura A_decidida.png es la que mejor responde a mi pregunta, porque permite observar directamente la relación entre ambas variables. Identifiqué que el registro con dos sesiones presenta un progreso del 55 %, mientras que el registro con nueve sesiones alcanza el 91 %.
+
+Los siete registros muestran una asociación positiva entre las variables. Sin embargo, no puedo afirmar que las sesiones sean la causa directa del incremento del progreso académico, debido al tamaño de la muestra y a que los datos corresponden a registros de prueba.
+
+**Evidencia:** A_decidida.png, seguimiento.csv y commit d6e9d2e.
+
+### E2. La decisión que cambia la conclusión
+
+Elegí la comparación entre intervalos iguales y cuantiles porque ambos métodos representan los mismos valores, pero modifican su clasificación visual.
+
+Con intervalos iguales, la materia 9, cuyo progreso promedio es del 78 %, pertenece a la tercera clase. Con cuantiles, pertenece a la segunda clase.
+
+Un lector podría interpretar este cambio de color como una disminución del progreso, aunque el valor permanece exactamente igual.
+
+Considero que presentar ambos métodos junto con sus límites de clasificación es una decisión más transparente, porque permite distinguir los cambios de representación de los cambios reales en los datos.
+
+**Evidencia:** C_comparacion.png, C_cortes.png y commit 47afab1.
+
+### E3. Lo que mi dato no me dejó hacer
+
+Mi principal limitación fue disponer únicamente de siete registros de prueba, correspondientes a seis materias y sin una serie histórica individual suficiente para representar una evolución académica real.
+
+Esta limitación modificó mi decisión durante la construcción de la animación. En lugar de representar un crecimiento temporal inexistente, utilicé una transición entre los valores originales y los valores procesados mediante la agrupación por materia.
+
+Generé 13 cuadros para representar esta interpolación, incluyendo los estados inicial y final.
+
+Los cuadros intermedios representan operaciones matemáticas y no nuevas observaciones académicas.
+
+**Evidencia:** inventario.txt, D_tween.gif y commit 1abcf46.
+
+### E4. La opción por defecto que habría fallado
+
+La configuración inicial de Matplotlib no proporcionaba todas las referencias necesarias para interpretar correctamente mi gráfica.
+
+Decidí incorporar etiquetas con unidades, una barra de color, una cuadrícula y la paleta Cividis. También establecí un ancho de 180 mm, una resolución de 300 dpi y un tamaño de letra de 9 puntos.
+
+Estas decisiones permiten identificar que el progreso académico se encuentra entre 55 % y 91 %, mientras que la cantidad de sesiones varía entre 2 y 9.
+
+La comparación antes y después demuestra la importancia de adaptar la configuración gráfica a las características de los datos y a los requisitos de legibilidad.
+
+**Evidencia:** A_antes_despues.png y commit d6e9d2e.
+
+---
+
+## Bitácora de decisiones
+
+Los horarios corresponden al registro de los commits de Git, con zona horaria UTC-06:00.
+
+| Fecha y hora | Parte | Decisión | Alternativa descartada | Justificación | Commit |
+|---|---|---|---|---|---|
+| 08/12/2026 10:31:35 | Arranque | Seleccionar sesiones y progreso | Analizar todas las variables | Delimitar la pregunta | 81f9004 |
+| 08/12/2026 11:03:48 | A | Generar una figura inicial | Personalizar directamente | Establecer una referencia | 816f624 |
+| 08/12/2026 12:31:35 | A | Utilizar dispersión y Cividis | Gráfica de líneas | Evitar sugerir continuidad | d6e9d2e |
+| 08/12/2026 12:31:35 | A | Utilizar 180 mm y 9 pt | Dimensiones predeterminadas | Mejorar legibilidad | d6e9d2e |
+| 08/12/2026 18:50:27 | B | Utilizar interpolación triangular | Cuadrícula regular | Adaptarse a los registros disponibles | 4a7120b |
+| 08/12/2026 18:50:27 | B | Utilizar matrices de 3 × 3 | Matrices de 4 × 4 | Transformar el plano XY conservando Z | 4a7120b |
+| 08/12/2026 18:50:27 | B | Comparar iluminaciones opuestas | Una sola iluminación | Identificar cambios de sombreado | 4a7120b |
+| 08/12/2026 21:21:47 | C | Comparar intervalos y cuantiles | Una sola clasificación | Identificar cambios de interpretación | 47afab1 |
+| 09/12/2026 00:50:26 | D | Interpolar estados originales y procesados | Simular una evolución temporal | No inventar observaciones | 1abcf46 |
+| 09/12/2026 00:50:26 | D | Comparar GIF y MP4 | Seleccionar sin mediciones | Evaluar peso y duración | 1abcf46 |
+| 09/12/2026 01:18:45 | E | Automatizar los once programas | Ejecución manual | Facilitar la reproducción | ab69fae |
+
+**Evidencia del historial de Git:**
+
+![Historial de commits](../evidencia/E_26_historial_commits_final.png)
+
+---
+
+## Reproducibilidad
+
+Se implementó el archivo reproducir.py para ejecutar los once programas del proyecto de manera secuencial.
+
+Se utilizó el backend Agg de Matplotlib para evitar que las ventanas gráficas interrumpieran la ejecución automática.
+
+La primera prueba se realizó en el repositorio original utilizando Python 3.14.7. Posteriormente, se creó un clon independiente del repositorio de GitHub, se configuró un entorno virtual y se instalaron las dependencias mediante requirements.txt.
+
+### Comandos de reproducción
+
+```cmd
+py -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python reproducir.py
+```
+
+### Resultados obtenidos
+
+| Comprobación | Resultado |
+|---|---|
+| Ejecución de los once programas | Correcta |
+| Reproducción local | Correcta |
+| Reproducción desde clon limpio | Correcta |
+| Resolución de las animaciones finales | 1200 × 720 |
+| Cuadros del montaje final | 169 |
+| Duración real GIF | 13.52 s |
+| Duración real MP4 | 14.08 s |
+| Peso GIF | 8930519 bytes |
+| Peso MP4 | 1308225 bytes |
+| Reducción de peso MP4 | 85.35 % |
+
+Las advertencias de FigureCanvasAgg corresponden al uso de un backend no interactivo y no impidieron finalizar la ejecución.
+
+Los tiempos de exportación variaron entre ejecuciones. Los tiempos registrados originalmente en medir_export.py corresponden a la medición de la Parte D y no deben confundirse con los tiempos de las pruebas posteriores.
+
+Asimismo, la medición del repositorio desde el clon incluyó los archivos del entorno virtual .venv, por lo que su tamaño no es directamente comparable con la medición original de la Parte C.
+
+### Evidencias principales
+
+**Evidencia E.07. Implementación del programa de reproducción.**
+
+![Código de reproducción](../evidencia/E_07_codigo_reproducir.webp)
+
+**Evidencia E.12. Reproducción local finalizada.**
+
+![Reproducción local](../evidencia/E_12_reproduccion_final.webp)
+
+**Evidencia E.13. Documentación del README.**
+
+![README](../evidencia/E_13_readme_final.png)
+
+**Evidencia E.17. Verificación del clon limpio.**
+
+![Clon limpio](../evidencia/E_17_estado_clon_limpio.png)
+
+**Evidencia E.20. Instalación de dependencias.**
+
+![Dependencias instaladas](../evidencia/E_20_dependencias_instaladas.png)
+
+**Evidencia E.24. Reproducción final desde el clon limpio.**
+
+![Reproducción final](../evidencia/E_24_clon_reproduccion_final.png)
+
+---
+
+## Conclusión general
+
+El proyecto permitió aplicar técnicas de graficación bidimensional, superficies tridimensionales, transformaciones geométricas, iluminación, clasificación de datos, síntesis visual, interpolación y exportación de animaciones.
+
+Los resultados muestran una asociación positiva entre la cantidad de sesiones de tutoría y el progreso académico de los siete registros de prueba, sin establecer una relación causal.
+
+La reproducción automática desde un clon independiente permitió comprobar el funcionamiento de los programas y la generación de los resultados gráficos.
+
+La comparación de formatos permitió identificar que el MP4 ofrece una reducción de peso del 85.35 % respecto al GIF, conservando los 169 cuadros del montaje final.
+
+El GIF fue incorporado al README para facilitar su visualización, mientras que el MP4 se encuentra disponible como material suplementario.
