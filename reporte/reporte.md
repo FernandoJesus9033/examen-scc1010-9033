@@ -486,7 +486,6 @@ La jerarquía corresponde a carpeta y extensión. El área representa bytes y el
 
 ![Síntesis del repositorio](../salidas/C_sintesis.png)
 
-[Versión interactiva](../salidas/C_sintesis.html)
 
 ### Comprobación de bytes y archivos
 
